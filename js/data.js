@@ -398,6 +398,31 @@ const projectData = [
         ]
     },
 
+    {
+        id: "AlokMultiNode",
+        type: "scripting",
+        name: "Alok Multi Node",
+        description: "A professional DaVinci Resolve scripting plugin for multi-node management, batch node operations, and automated Fusion composition workflows. Requires DaVinci Resolve Studio 21.1.2 or later (Studio Only — currently supported on Windows and Linux; macOS coming soon).",
+        link: "https://payhip.com/b/Pe0up",
+        price: 10,
+        salePrice: 5,
+        discount: "50% OFF",
+        payhipKey: "Pe0up",
+        studioOnly: true,
+        image: "images/alok_multi_node.jpg",
+        heroImage: "images/alok_multi_node.jpg",
+        file: "Davinci Scripting Plugin/Alok Multi Node.zip",
+        isNew: true,
+        tags: ["scripting", "multi node", "nodes", "fusion", "batch", "automation", "node graph", "davinci resolve studio", "studio only", "windows", "linux", "workflow", "sale"],
+        features: [
+            "Requires DaVinci Resolve Studio 21.1.2 or later (Studio Only)",
+            "Currently supported on Windows and Linux (macOS coming soon)",
+            "Multi-node batch operations and workflow acceleration",
+            "Automated node management and layout optimization",
+            "Dedicated UI for rapid Fusion page node control"
+        ]
+    },
+
     // Expressions
     {
         id: "CurrencyNumberFormatter",
