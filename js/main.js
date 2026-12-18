@@ -819,6 +819,7 @@ function init() {
     setupSocialHover();
     createNotificationNav();
     setupPageTransitions();
+    initCanvasPromoPopup();
     
     // If on product page, render the product details
     const currentPath = window.location.pathname.toLowerCase();
@@ -830,6 +831,150 @@ function init() {
         createInfoModal();
         handleHashChange(); // initial check
     }
+}
+
+/**
+ * Alok Canvas Spotlight Popup (Own Website Promo)
+ * Shows on every page load / refresh, and re-appears every 3 minutes after closing.
+ */
+let canvasPromoRepeatTimer = null;
+
+function initCanvasPromoPopup(isRepeat = false) {
+    // Clear any pending repeat timer
+    if (canvasPromoRepeatTimer) {
+        clearTimeout(canvasPromoRepeatTimer);
+        canvasPromoRepeatTimer = null;
+    }
+
+    // Avoid showing duplicate modals
+    if (document.getElementById('canvas-promo-backdrop')) return;
+
+    const backdrop = document.createElement('div');
+    backdrop.id = 'canvas-promo-backdrop';
+    backdrop.className = 'canvas-promo-backdrop';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-labelledby', 'canvas-promo-title');
+
+    backdrop.innerHTML = `
+        <div class="canvas-promo-modal">
+            <div class="canvas-promo-topbar">
+                <div class="canvas-promo-brand">
+                    <div class="canvas-promo-brand-icon">
+                        <img src="https://canvas.mahatoalok.com.np/alok-canvas-logo.png" alt="Alok Canvas" onerror="this.style.display='none';">
+                    </div>
+                    <div>
+                        <div class="canvas-promo-brand-row">
+                            <span class="canvas-promo-brand-name">ALOK CANVAS</span>
+                            <span class="canvas-promo-studio-badge">STUDIO</span>
+                        </div>
+                        <div class="canvas-promo-brand-sub">Nepali Graphic Design Studio</div>
+                    </div>
+                </div>
+                <button type="button" class="canvas-promo-close" id="canvas-promo-close" aria-label="Close popup" title="Close">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="canvas-promo-body">
+                <div class="canvas-promo-logo-wrap">
+                    <img src="https://canvas.mahatoalok.com.np/alok-canvas-logo.png" alt="Alok Canvas Logo" class="canvas-promo-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="canvas-promo-logo-fallback" style="display:none;">AC</span>
+                </div>
+
+                <h2 class="canvas-promo-title" id="canvas-promo-title">
+                    The Best Nepali Canvas.
+                </h2>
+
+                <p class="canvas-promo-desc">
+                    Create clean posters, news graphics, and thumbnails with 200+ Nepali fonts, local AI, and 100% browser privacy.
+                </p>
+
+                <div class="canvas-promo-actions">
+                    <a href="https://canvas.mahatoalok.com.np/" target="_blank" rel="noopener noreferrer" class="canvas-promo-cta" id="canvas-promo-cta">
+                        <span>Open Alok Canvas (Studio)</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                    <button type="button" class="canvas-promo-dismiss" id="canvas-promo-dismiss">
+                        Continue to Video Editor
+                    </button>
+                </div>
+
+                <div class="canvas-promo-features">
+                    <span class="canvas-promo-chip">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                        100% Free &amp; No Sign-up
+                    </span>
+                    <span class="canvas-promo-chip">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                        Local AI Engine
+                    </span>
+                    <span class="canvas-promo-chip">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                        200+ Nepali &amp; Latin Fonts
+                    </span>
+                    <span class="canvas-promo-chip">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                        1080p PNG &amp; JPG Export
+                    </span>
+                </div>
+            </div>
+
+            <div class="canvas-promo-footer">
+                <span class="canvas-promo-footer-left">
+                    <span class="canvas-promo-dot"></span>
+                    <span>Official sister site by Alok Mahato</span>
+                </span>
+                <span class="canvas-promo-footer-url">canvas.mahatoalok.com.np</span>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(backdrop);
+
+    const closeBtn = backdrop.querySelector('#canvas-promo-close');
+    const dismissBtn = backdrop.querySelector('#canvas-promo-dismiss');
+    const ctaBtn = backdrop.querySelector('#canvas-promo-cta');
+
+    function closePromo() {
+        backdrop.classList.remove('active');
+        document.removeEventListener('keydown', onEsc);
+        setTimeout(() => {
+            if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+        }, 320);
+
+        // Re-show popup again after 3 minutes
+        if (canvasPromoRepeatTimer) clearTimeout(canvasPromoRepeatTimer);
+        canvasPromoRepeatTimer = setTimeout(() => {
+            initCanvasPromoPopup(true);
+        }, 3 * 60 * 1000);
+    }
+
+    function onEsc(e) {
+        if (e.key === 'Escape') closePromo();
+    }
+
+    closeBtn.addEventListener('click', closePromo);
+    dismissBtn.addEventListener('click', closePromo);
+    ctaBtn.addEventListener('click', closePromo);
+    backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closePromo();
+    });
+    document.addEventListener('keydown', onEsc);
+
+    // Show smoothly shortly after page load (or immediately on 3-minute repeat)
+    const showDelay = isRepeat ? 50 : (document.documentElement.classList.contains('ave-no-anim') ? 600 : 1200);
+    setTimeout(() => {
+        if (document.body.contains(backdrop)) {
+            backdrop.classList.add('active');
+        }
+    }, showDelay);
 }
 
 /**
