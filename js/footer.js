@@ -2,6 +2,74 @@ const isFileProtocol = window.location.protocol === 'file:';
 const ext = isFileProtocol ? '.html' : '';
 
 const footerHTML = `
+<!-- Alok Canvas Bottom Banner (Official Sister Site) -->
+<section class="canvas-banner-section scroll-reveal" aria-label="Alok Canvas Studio">
+    <div class="canvas-banner-card">
+        <div class="canvas-banner-topbar">
+            <div class="canvas-banner-brand">
+                <div class="canvas-banner-brand-icon">
+                    <img src="https://canvas.mahatoalok.com.np/alok-canvas-logo.png" alt="Alok Canvas" onerror="this.style.display='none';">
+                </div>
+                <div>
+                    <div class="canvas-banner-brand-row">
+                        <span class="canvas-banner-brand-name">ALOK CANVAS</span>
+                        <span class="canvas-banner-studio-badge">STUDIO</span>
+                    </div>
+                    <div class="canvas-banner-brand-sub">Nepali Graphic Design Studio</div>
+                </div>
+            </div>
+            <div class="canvas-banner-site-tag">
+                <span class="canvas-banner-dot"></span>
+                <span>canvas.mahatoalok.com.np</span>
+            </div>
+        </div>
+
+        <div class="canvas-banner-body">
+            <div class="canvas-banner-left">
+                <div class="canvas-banner-logo-wrap">
+                    <img src="https://canvas.mahatoalok.com.np/alok-canvas-logo.png" alt="Alok Canvas Logo" class="canvas-banner-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="canvas-banner-logo-fallback" style="display:none;">AC</span>
+                </div>
+                <div class="canvas-banner-copy">
+                    <h2 class="canvas-banner-title">The Best Nepali Canvas.</h2>
+                    <p class="canvas-banner-desc">
+                        Create clean posters, news graphics, thumbnails &amp; voice typing with 200+ Nepali fonts, local AI, and 100% browser privacy.
+                    </p>
+                    <div class="canvas-banner-features">
+                        <span class="canvas-banner-chip">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                            100% Free &amp; No Sign-up
+                        </span>
+                        <span class="canvas-banner-chip">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                            Local AI Engine
+                        </span>
+                        <span class="canvas-banner-chip">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                            200+ Nepali &amp; Latin Fonts
+                        </span>
+                        <span class="canvas-banner-chip">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                            1080p PNG &amp; JPG Export
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-banner-right">
+                <a href="https://canvas.mahatoalok.com.np/" target="_blank" rel="noopener noreferrer" class="canvas-banner-cta">
+                    <span>Open Alok Canvas (Studio)</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+                <span class="canvas-banner-meta">Official sister site by Alok Mahato</span>
+            </div>
+        </div>
+    </div>
+</section>
+
 <footer class="marketplace-footer scroll-reveal">
     <div class="footer-container">
         <div class="footer-grid">
